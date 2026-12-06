@@ -1,5 +1,6 @@
 @use '@adrienlcp/styles/reset.css'
 @use '@adrienlcp/styles/reduced-motion.css'
+@use '@adrienlcp/styles/skeleton'
 @use '@adrienlcp/theme-preference/color-scheme.css'
 @use './focus'
 @use './fonts'
@@ -36,3 +37,5 @@
     color: var(--ink)
 
   @include focus.ring-focusables
+
+@include skeleton.view-transitions

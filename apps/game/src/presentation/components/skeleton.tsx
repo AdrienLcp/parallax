@@ -27,7 +27,8 @@ const waitStartFor = (hasWaited: boolean): number => {
     return chainStartedAt
   }
 
-  return hasWaited ? now - WAITING_STATUS_DELAY_MS : now
+  // Two beats back, so its own fade-in is already over and the view transition alone brings it in.
+  return hasWaited ? now - 2 * WAITING_STATUS_DELAY_MS : now
 }
 
 type SkeletonProps = Omit<
@@ -71,7 +72,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
 
   return (
     <>
-      <ViewTransition default='none' exit='auto'>
+      <ViewTransition default='none' exit='fade-leave'>
         <div
           {...props}
           aria-hidden='true'

@@ -6,6 +6,7 @@ import { useArrivingGameParam } from '@/infrastructure/router/navigation'
 import { Skeleton } from '@/presentation/components/skeleton'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
+import './game-tabs.sass'
 import './home-page.sass'
 import './home-page-skeleton.sass'
 

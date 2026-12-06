@@ -1,3 +1,4 @@
+@use '@adrienlcp/styles/skeleton'
 @use '../../presentation/styles/brass-button'
 @use '../../presentation/styles/display'
 @use '../../presentation/styles/typography'
@@ -91,3 +92,9 @@
     gap: calc(var(--cu) * 2)
     justify-content: center
     text-decoration: none
+
+    .spinner
+      @include skeleton.fades-in
+
+    &:not([data-pending]) .spinner
+      display: none

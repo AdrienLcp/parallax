@@ -1,7 +1,7 @@
 import type React from 'react'
 import { Suspense, useState, ViewTransition } from 'react'
 import { Link } from 'react-aria-components'
-import { useNavigate, useNavigation } from 'react-router'
+import { useNavigate } from 'react-router'
 
 import { useBackdropTone } from '@/features/display-tuning/use-backdrop-tone'
 import { FullscreenSwitch } from '@/features/fullscreen/fullscreen-switch'
@@ -27,8 +27,6 @@ export const HomePage: React.FC = () => {
   const game = games[gameId]
   const navigate = useNavigate()
   const openRoom = () => void navigate(screenPathFor(gameId))
-  // The room's page loads before it shows: the button turns as soon as it is pressed.
-  const isOpening = useNavigation().state !== 'idle'
   // Its lettering stands straight on the game's backdrop: dark on a light one.
   useBackdropTone('var(--host-backdrop)')
 
@@ -65,12 +63,9 @@ export const HomePage: React.FC = () => {
         </div>
         <div className='home-foot'>
           <game.Cues />
-          <Link
-            aria-busy={isOpening}
-            className='open-room'
-            href={screenPathFor(gameId)}
-          >
-            {isOpening && <Spinner />}
+          {/* The room's page loads before it shows: the button turns while its link is pending. */}
+          <Link className='open-room' href={screenPathFor(gameId)}>
+            <Spinner />
             {translate('home.open')}
           </Link>
         </div>
