@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Suspense, useState } from 'react'
+import { Suspense, useState, ViewTransition } from 'react'
 import { Link } from 'react-aria-components'
 import { useNavigate, useNavigation } from 'react-router'
 
@@ -57,9 +57,11 @@ export const HomePage: React.FC = () => {
           key={gameId}
           onClick={openRoom}
         >
-          <Suspense fallback={<game.Preview isShowcase />}>
-            <game.Showcase />
-          </Suspense>
+          <ViewTransition>
+            <Suspense fallback={<game.Preview isShowcase />}>
+              <game.Showcase />
+            </Suspense>
+          </ViewTransition>
         </div>
         <div className='home-foot'>
           <game.Cues />

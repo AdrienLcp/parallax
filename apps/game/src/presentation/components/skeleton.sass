@@ -1,0 +1,8 @@
+@use '@adrienlcp/styles/skeleton'
+
+@layer components
+  // A skeleton carrying on a wait already under way starts that far into its beat.
+  .skeleton
+    @include skeleton.after-a-beat
+
+    animation-delay: calc(var(--transition-base) - var(--waited, 0ms))

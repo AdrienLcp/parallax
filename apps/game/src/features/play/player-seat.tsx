@@ -1,5 +1,11 @@
 import type React from 'react'
-import { Suspense, useEffect, useEffectEvent, useState } from 'react'
+import {
+  Suspense,
+  startTransition,
+  useEffect,
+  useEffectEvent,
+  useState
+} from 'react'
 
 import type { ProtocolErrorCode } from '@parallax/protocol/error-code'
 import type { RoomCode } from '@parallax/protocol/identifiers'
@@ -17,6 +23,7 @@ import { Spinner } from '@/presentation/components/spinner'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import type { PlainTranslationKey } from '@/presentation/i18n/translation'
 
+import { PlayPageSkeleton } from './play-page-skeleton'
 import { RoomNotice } from './room-notice'
 import { usePlayerSessionId } from './use-player-session-id'
 
@@ -70,7 +77,8 @@ export const PlayerSeat: React.FC<PlayerSeatProps> = ({ onGame, roomCode }) => {
     eventSchema: playerEventSchema,
     onEvent: (event) => {
       if (event.type === 'room.updated') {
-        setRoomView(event)
+        // A transition, so the skeleton cross-fades into the seat.
+        startTransition(() => setRoomView(event))
       } else {
         gameEvents.publish(event)
       }
@@ -88,19 +96,13 @@ export const PlayerSeat: React.FC<PlayerSeatProps> = ({ onGame, roomCode }) => {
   }, [roomGame])
 
   if (socket.status.kind === 'refused') {
-    return (
-      <RoomNotice
-        kind='refused'
-        roomCode={roomCode}
-        {...refusals[socket.status.code]}
-      />
-    )
+    return <RoomNotice roomCode={roomCode} {...refusals[socket.status.code]} />
   }
 
   const ownSeat = roomView?.seats.find((seat) => seat.seatId === roomView.youId)
 
   if (roomView === null || ownSeat === undefined) {
-    return <RoomNotice kind='connecting' roomCode={roomCode} />
+    return <PlayPageSkeleton />
   }
 
   const isReconnecting = socket.status.kind === 'reconnecting'
@@ -113,7 +115,7 @@ export const PlayerSeat: React.FC<PlayerSeatProps> = ({ onGame, roomCode }) => {
       ref={paintBrowserBarBehind}
     >
       <div className='seat-controller' inert={isReconnecting}>
-        <Suspense fallback={null}>
+        <Suspense fallback={<PlayPageSkeleton game={roomView.game} />}>
           <game.Controller
             events={gameEvents}
             key={roomView.game}

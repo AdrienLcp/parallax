@@ -1,5 +1,12 @@
 import type React from 'react'
-import { Suspense, useEffect, useEffectEvent, useRef, useState } from 'react'
+import {
+  Suspense,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  ViewTransition
+} from 'react'
 import { useNavigate } from 'react-router'
 
 import type { ProtocolErrorCode } from '@parallax/protocol/error-code'
@@ -164,16 +171,19 @@ export const ScreenRoom: React.FC<ScreenRoomProps> = ({
         {roomView === null ? (
           <game.Preview />
         ) : (
-          <Suspense fallback={<game.Preview />}>
-            <game.Scene
-              events={gameEvents}
-              key={`${gameId}-${sceneRun}`}
-              onStandings={setStandings}
-              room={roomView}
-              send={socket.send}
-              sound={sound}
-            />
-          </Suspense>
+          // The still arena cross-fades into the scene once its code arrives.
+          <ViewTransition>
+            <Suspense fallback={<game.Preview />}>
+              <game.Scene
+                events={gameEvents}
+                key={`${gameId}-${sceneRun}`}
+                onStandings={setStandings}
+                room={roomView}
+                send={socket.send}
+                sound={sound}
+              />
+            </Suspense>
+          </ViewTransition>
         )}
         {socket.status.kind === 'reconnecting' && (
           <p className='screen-reconnecting' role='status'>

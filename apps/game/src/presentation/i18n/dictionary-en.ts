@@ -212,6 +212,7 @@ export const EN_DICTIONARY = defineDictionary({
       legal: 'Legal notice and privacy',
       source: 'Source code'
     },
+    loading: 'Loading…',
     skipLink: 'Skip to content'
   },
   shipsLab: {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { startTransition, useEffect, useState } from 'react'
 
 import type { GameId } from '@parallax/protocol/games'
 import type { CreateRoomResponse } from '@parallax/protocol/http'
@@ -61,7 +61,8 @@ export const useScreenRoom = (
         writeStoredScreenRoom(opened.data),
         'Storing the screen room'
       )
-      setState({ kind: 'open', room: opened.data })
+      // A transition, so the skeleton cross-fades into the room.
+      startTransition(() => setState({ kind: 'open', room: opened.data }))
     })
 
     return () => request.abort()

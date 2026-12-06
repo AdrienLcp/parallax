@@ -1,6 +1,8 @@
 import {
   generatePath,
   type PathParam,
+  useLocation,
+  useNavigation,
   useParams,
   useSearchParams
 } from 'react-router'
@@ -41,6 +43,20 @@ export const screenPathFor = (game: GameId): string =>
 export const useGameParam = (): GameId | null => {
   const [params] = useSearchParams()
   const parsed = gameIdSchema.safeParse(params.get(GAME_PARAM))
+
+  return parsed.success ? parsed.data : null
+}
+
+/**
+ * The game asked by the address being opened: the one a navigation is
+ * loading, else the current one. What a skeleton drawn before its page reads.
+ */
+export const useArrivingGameParam = (): GameId | null => {
+  const arriving = useNavigation().location
+  const current = useLocation()
+  const parsed = gameIdSchema.safeParse(
+    new URLSearchParams((arriving ?? current).search).get(GAME_PARAM)
+  )
 
   return parsed.success ? parsed.data : null
 }

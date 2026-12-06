@@ -1,5 +1,12 @@
+import { WAITING_STATUS_DELAY_MS } from '@adrienlcp/react'
 import type React from 'react'
-import { useEffect, useRef } from 'react'
+import {
+  startTransition,
+  useEffect,
+  useRef,
+  useState,
+  ViewTransition
+} from 'react'
 import {
   type NavigateOptions,
   Outlet,
@@ -7,10 +14,15 @@ import {
   useHref,
   useLocation,
   useMatch,
-  useNavigate
+  useNavigate,
+  useNavigation
 } from 'react-router'
 
 import { paths } from '@/infrastructure/router/navigation'
+import {
+  type PageSkeleton,
+  pageSkeletonAt
+} from '@/infrastructure/router/page-skeletons'
 import { AppShell } from '@/presentation/app-shell'
 import { focusMain } from '@/presentation/components/main'
 import { RouterProvider } from '@/presentation/components/router-provider'
@@ -65,9 +77,46 @@ const useIsGamePage = (): boolean => {
   return playMatch !== null || screenMatch !== null
 }
 
+/**
+ * The skeleton of the page a navigation is loading, once it has outlasted a
+ * beat; until then the page being left stays up, its press pending.
+ */
+const useSlowNavigationSkeleton = (): {
+  key: string
+  Skeleton: PageSkeleton
+} | null => {
+  const { pathname } = useLocation()
+  const target = useNavigation().location
+  const [slowKey, setSlowKey] = useState<string | null>(null)
+  const Skeleton =
+    target === undefined || target.pathname === pathname
+      ? null
+      : pageSkeletonAt(target.pathname)
+  const waitKey = Skeleton === null ? null : (target?.key ?? null)
+
+  useEffect(() => {
+    if (waitKey === null) {
+      return
+    }
+
+    // A transition, so the page being left cross-fades into the skeleton.
+    const timer = window.setTimeout(() => {
+      startTransition(() => setSlowKey(waitKey))
+    }, WAITING_STATUS_DELAY_MS)
+
+    return () => window.clearTimeout(timer)
+  }, [waitKey])
+
+  return Skeleton === null || slowKey !== waitKey
+    ? null
+    : { key: `waiting-${waitKey}`, Skeleton }
+}
+
 export const RootRoute: React.FC = () => {
   const navigate = useNavigate()
   const isGamePage = useIsGamePage()
+  const { pathname } = useLocation()
+  const slowNavigation = useSlowNavigationSkeleton()
   useFocusMainOnNavigation()
 
   return (
@@ -80,7 +129,18 @@ export const RootRoute: React.FC = () => {
       {...hrefResolution}
     >
       <AppShell isFullBleed={isGamePage}>
-        <Outlet />
+        <ViewTransition
+          default='none'
+          enter='auto'
+          exit='auto'
+          key={slowNavigation?.key ?? pathname}
+        >
+          {slowNavigation === null ? (
+            <Outlet />
+          ) : (
+            <slowNavigation.Skeleton hasWaited />
+          )}
+        </ViewTransition>
       </AppShell>
       <ScrollRestoration />
     </RouterProvider>

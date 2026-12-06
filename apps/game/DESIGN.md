@@ -329,7 +329,11 @@ Slate, full-width, brass top and bottom borders, wiped in from the left by `clip
 
 ### Status chips
 
-Slate, label voice, with a brass (display) or current-colour (phone) spinning ring. Pill on the display, 6px bubble on the phone.
+Slate, label voice, with a brass (display) or current-colour (phone) spinning ring. Pill on the display, 6px bubble on the phone. They say a wait over a screen already standing (reconnecting); a wait for a screen that is not there yet draws its skeleton instead.
+
+### Waits
+
+A wait draws the screen to come. Each page with a route has a skeleton beside it (`home-page-skeleton.tsx`, `screen-page-skeleton.tsx`, `play-page-skeleton.tsx`, `legal-page-skeleton.tsx`), laid out by the page's own classes, in the game's world: plaques, buttons, the room's QR card and plaque, the seats and the lobby's top, name and ready button are blocks (`skeleton.bone` of `@adrienlcp/styles`, sweeping a slow sheen, a still tint under reduced motion), while what the app already knows stands as it will (the game's name and cues, the room's call to scan, the game's `Preview` in the arena). It is the route's `HydrateFallback` while the page's code first loads, what a navigation shows once it outlasts a beat (until then the page being left stays up and its press spins), and what the page itself shows while its room opens (`POST /api/rooms`), its seat is taken or its controller loads. The shared root (`presentation/components/skeleton.tsx`) hides it from assistive technology behind `WaitingStatus`, fades it in after `--transition-base`, carries the beat over when one skeleton takes over from another so a chain of waits never blinks, and fades it out through a `<ViewTransition>` while the loaded screen comes up in the same boxes; the state change that ends a wait runs in `startTransition` so React animates it. A change to a page's layout changes its skeleton in the same commit.
 
 ## Sound
 

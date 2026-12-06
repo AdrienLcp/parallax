@@ -1,0 +1,53 @@
+@use '@adrienlcp/styles/skeleton'
+
+// Each block takes the size its piece of the lobby sheet has (`lobby-sheet.sass`).
+@layer components
+  // Seated, the phone already wears its seat's lacquer while its controller loads.
+  .player-seat .play-page-skeleton
+    background: var(--seat)
+    color: var(--seat-cap)
+
+  .play-page-skeleton
+    .leave-bone
+      @include skeleton.bone(var(--radius-phone-control))
+
+      block-size: var(--target)
+      inline-size: 5.75rem
+      inset-block-start: var(--page-padding-block-start)
+      inset-inline-start: var(--gutter-left)
+      position: absolute
+
+    .game-bone
+      @include skeleton.bone(var(--radius-phone-control))
+
+      block-size: 2.625rem
+      inline-size: 5.875rem
+
+    .top-bone
+      @include skeleton.bone(50%)
+
+      block-size: min(10rem, 24dvh)
+      inline-size: min(10rem, 24dvh)
+
+    .name-bone
+      @include skeleton.bone(var(--radius-phone-control))
+
+      block-size: calc(var(--text-lobby-name-full) * 1.05)
+      inline-size: 100%
+
+    .ready-bone
+      @include skeleton.bone(var(--radius-phone-control))
+
+      block-size: 5.5rem
+      inline-size: 100%
+
+    .count-bone
+      @include skeleton.bone(var(--radius-phone-control))
+
+      block-size: 1.75rem
+      inline-size: 10rem
+
+    @media (orientation: landscape)
+      .top-bone
+        block-size: min(8rem, 30dvh)
+        inline-size: min(8rem, 30dvh)

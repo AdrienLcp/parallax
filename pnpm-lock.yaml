@@ -200,8 +200,8 @@ importers:
         specifier: ^0.7.0
         version: 0.7.0
       '@adrienlcp/react':
-        specifier: ^0.5.0
-        version: 0.5.0(react@19.3.1)
+        specifier: ^0.6.0
+        version: 0.6.0(react@19.3.1)
       '@adrienlcp/react-aria':
         specifier: ^0.8.1
         version: 0.8.1(react-aria-components@1.22.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(sass@1.108.2)
@@ -212,8 +212,8 @@ importers:
         specifier: ^0.1.1
         version: 0.1.1
       '@adrienlcp/styles':
-        specifier: ^0.19.0
-        version: 0.19.0(sass@1.108.2)
+        specifier: ^0.20.0
+        version: 0.20.0(sass@1.108.2)
       '@adrienlcp/theme-preference':
         specifier: ^0.5.0
         version: 0.5.0(react@19.3.1)(sass@1.108.2)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(sass@1.108.2)(yaml@2.9.1))
@@ -383,14 +383,19 @@ packages:
     peerDependencies:
       react: '>=19.2'
 
+  '@adrienlcp/react@0.6.0':
+    resolution: {integrity: sha512-K5MHwPA2LxvqgBH5D6GUUobLo5FXoe0psOwZJ4LvzeOAEU+teDwfoUQiihAwyCQc5x4OemAtL1ZKSp6zrpGjcQ==}
+    peerDependencies:
+      react: '>=19.2'
+
   '@adrienlcp/result@0.1.1':
     resolution: {integrity: sha512-9eQiQGvWhr6BQ8InzgmCriQgkf3dj1mFmHxEA2Yxa0NqYRWbaUMTVWKshff3JRDr6TukRGWeZFI/pJHnbQVpXw==}
 
   '@adrienlcp/safe-storage@0.1.1':
     resolution: {integrity: sha512-zDhZcQi2OVy3EijNi0hvZG0tnM2zRAP3oZpqy7RbAqn4dozFfltzImN8CN/Ntjkhx02QgO+PJ6m3abrSGG4qxQ==}
 
-  '@adrienlcp/styles@0.19.0':
-    resolution: {integrity: sha512-XJN2gHbpKoL6x5cR1rdoboOnGqNp/BDljMvwI2B/JJtzcHXCPoO0r049JmBLTRpjjJDVQqVSKPJGEfRsDXAcUw==}
+  '@adrienlcp/styles@0.20.0':
+    resolution: {integrity: sha512-OUWfIKs2aOm2ZKSOz12YWBtWDEkW9V8w98rUrlc3TUNIkwK1AKC+skQtOivWA7E5LMEu0119imI7zFCnlKscBw==}
     peerDependencies:
       sass: '>=1.80.0'
     peerDependenciesMeta:
@@ -2725,13 +2730,17 @@ snapshots:
     dependencies:
       react: 19.3.1
 
+  '@adrienlcp/react@0.6.0(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+
   '@adrienlcp/result@0.1.1': {}
 
   '@adrienlcp/safe-storage@0.1.1':
     dependencies:
       '@adrienlcp/result': 0.1.1
 
-  '@adrienlcp/styles@0.19.0(sass@1.108.2)':
+  '@adrienlcp/styles@0.20.0(sass@1.108.2)':
     dependencies:
       '@adrienlcp/result': 0.1.1
       culori: 4.0.2

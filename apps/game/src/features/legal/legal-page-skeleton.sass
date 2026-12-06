@@ -1,0 +1,20 @@
+@use '@adrienlcp/styles/skeleton'
+
+// Each block is one line of the page's type (`legal-page.sass`), its last line shorter.
+@layer components
+  .legal-page-skeleton
+    .heading-bone
+      @include skeleton.bone
+
+      block-size: calc(var(--text-l) * 1.3)
+      inline-size: 40%
+
+    .line-bone
+      @include skeleton.bone
+
+      block-size: 1em
+      display: block
+      margin-block: 0.3em
+
+      &[data-line='last']
+        inline-size: 70%

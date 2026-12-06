@@ -2,6 +2,7 @@ import type React from 'react'
 import type { RouteObject } from 'react-router'
 
 import { paths } from '@/infrastructure/router/navigation'
+import { pageSkeletons } from '@/infrastructure/router/page-skeletons'
 import { RootRoute } from '@/infrastructure/router/root-route'
 
 type RoutedPath = (typeof paths)[keyof typeof paths]
@@ -32,13 +33,14 @@ const pageFor = {
   })
 } satisfies Record<RoutedPath, RouteObject['lazy']>
 
-/** The app renders in the browser only: nothing to show while the first lazy page loads. */
+/** A page with no skeleton of its own shows nothing while its code first loads. */
 const BlankWhileFirstPageLoads: React.FC = () => null
 
 export const routes: RouteObject[] = [
   {
     Component: RootRoute,
     children: Object.values(paths).map((path) => ({
+      HydrateFallback: pageSkeletons[path],
       lazy: pageFor[path],
       path
     })),

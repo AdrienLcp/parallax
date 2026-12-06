@@ -210,6 +210,7 @@ export default defineDictionary({
       legal: 'Mentions légales et confidentialité',
       source: 'Code source'
     },
+    loading: 'Chargement…',
     skipLink: 'Aller au contenu'
   },
   shipsLab: {

@@ -1,0 +1,24 @@
+@use '@adrienlcp/styles/skeleton'
+
+// Each block takes the size its piece of the game choice has (`home-page.sass`).
+@layer components
+  .home-page-skeleton
+    .game-tab-bone
+      @include skeleton.bone(calc(var(--cu) * 1.2))
+
+      block-size: calc(var(--cu) * 4.6)
+      inline-size: calc(var(--cu) * 13)
+
+    .game-players-bone
+      @include skeleton.bone(calc(var(--cu) * 0.5))
+
+      block-size: calc(var(--cu) * 3.4)
+      grid-area: players
+      inline-size: calc(var(--cu) * 14)
+      justify-self: end
+      margin-block-end: calc(var(--cu) * 0.6)
+
+    .open-room-bone
+      @include skeleton.bone(calc(var(--cu) * 0.5))
+
+      block-size: calc(var(--cu) * 10)

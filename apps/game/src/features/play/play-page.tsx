@@ -20,7 +20,6 @@ export const PlayPage: React.FC = () => {
       {roomCode === null ? (
         <RoomNotice
           canRetry={false}
-          kind='refused'
           reason='play.refused.roomGone'
           roomCode={null}
         />
