@@ -1,10 +1,9 @@
 import type React from 'react'
 
-import { DEFAULT_GAME_ID, GAME_IDS, type GameId } from '@/features/games/games'
-import { Skeleton } from '@/presentation/components/skeleton'
+import { DEFAULT_GAME_ID, type GameId } from '@/features/games/games'
+import { WaitingWords } from '@/presentation/components/skeleton'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
-import '@/features/room/lobby-sheet.sass'
 import './play-page.sass'
 import './play-page-skeleton.sass'
 
@@ -16,43 +15,24 @@ type PlayPageSkeletonProps = {
 }
 
 /**
- * A phone before it holds its seat, or before its controller arrives: the
- * lobby sheet it opens on, laid out by the sheet's own classes, its games,
- * top, name and ready button as blocks.
+ * A phone before it holds its seat, or before its controller arrives: said in
+ * words, since what lands depends on the room — a lobby sheet, a game's pad
+ * mid-match, or a refusal — and on the game, each sheet its own.
  */
 export const PlayPageSkeleton: React.FC<PlayPageSkeletonProps> = ({
-  game = DEFAULT_GAME_ID,
+  game,
   hasWaited
 }) => {
   const translate = useTranslate()
 
   return (
-    <Skeleton
+    <WaitingWords
       className='play-page play-page-skeleton'
-      data-game={game}
+      data-game={game ?? DEFAULT_GAME_ID}
       hasWaited={hasWaited}
-      label={translate('play.connecting')}
-    >
-      <div className='lobby-sheet'>
-        <span className='leave-bone' />
-        {GAME_IDS.length > 1 && (
-          <div className='lobby-games'>
-            {GAME_IDS.map((id) => (
-              <span className='game-bone' key={id} />
-            ))}
-          </div>
-        )}
-        <div className='lobby-form'>
-          <div className='lobby-seat'>
-            <span className='top-bone' />
-            <span className='name-bone' />
-          </div>
-          <div className='lobby-action'>
-            <span className='ready-bone' />
-            <span className='count-bone' />
-          </div>
-        </div>
-      </div>
-    </Skeleton>
+      label={translate(
+        game === undefined ? 'play.connecting' : 'shell.loading'
+      )}
+    />
   )
 }

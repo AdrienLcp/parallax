@@ -21,3 +21,10 @@
 
     .seat-bone
       @include skeleton.bone(calc(var(--wall-unit) * 4.6) calc(var(--wall-unit) * 4.6) calc(var(--wall-unit) * 1.3) calc(var(--wall-unit) * 1.3))
+
+    // Each control keeps its own box around its icon and its name, which only size it.
+    .control-bone
+      @include skeleton.bone(calc(var(--cu) * 0.6))
+
+    .control-name
+      visibility: hidden

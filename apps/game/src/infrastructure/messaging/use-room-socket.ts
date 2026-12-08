@@ -1,6 +1,12 @@
 import { Result } from '@adrienlcp/result'
 import ReconnectingWebSocket from 'partysocket/ws'
-import { useEffect, useEffectEvent, useRef, useState } from 'react'
+import {
+  startTransition,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState
+} from 'react'
 import type { z } from 'zod'
 
 import {
@@ -116,7 +122,8 @@ export const useRoomSocket = <TEvent>({
     }
 
     const refuse = (error: ErrorMessage) => {
-      report({ code: error.code, kind: 'refused' })
+      // A transition, so the skeleton waiting on the room cross-fades into the refusal.
+      startTransition(() => report({ code: error.code, kind: 'refused' }))
       isFinished = true
       socket.close()
     }

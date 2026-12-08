@@ -12,7 +12,12 @@ import {
 
 export type ScreenRoomState =
   | { kind: 'opening' }
-  | { kind: 'open'; room: CreateRoomResponse }
+  | {
+      /** Taken back from a reload rather than opened: its game is the room's to say. */
+      isTakenBack: boolean
+      kind: 'open'
+      room: CreateRoomResponse
+    }
   | { error: OpenRoomError; kind: 'failed' }
 
 const OPENING: ScreenRoomState = { kind: 'opening' }
@@ -22,7 +27,7 @@ const storedRoomOrOpening = (): ScreenRoomState => {
   warnOnFailure(stored, 'Reading the screen room')
 
   return stored.status === 'success' && stored.data !== null
-    ? { kind: 'open', room: stored.data }
+    ? { isTakenBack: true, kind: 'open', room: stored.data }
     : OPENING
 }
 
@@ -62,7 +67,9 @@ export const useScreenRoom = (
         'Storing the screen room'
       )
       // A transition, so the skeleton cross-fades into the room.
-      startTransition(() => setState({ kind: 'open', room: opened.data }))
+      startTransition(() =>
+        setState({ isTakenBack: false, kind: 'open', room: opened.data })
+      )
     })
 
     return () => request.abort()

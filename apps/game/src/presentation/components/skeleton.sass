@@ -6,3 +6,9 @@
     @include skeleton.after-a-beat
 
     animation-delay: calc(var(--transition-base) - var(--waited, 0ms))
+
+  .waiting-words
+    color: var(--ink-muted)
+
+::view-transition-old(.words-leave)
+  animation: fade-leave calc(var(--transition-base) * 0.5) linear both

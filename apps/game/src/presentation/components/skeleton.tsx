@@ -36,6 +36,8 @@ type SkeletonProps = Omit<
   'aria-hidden' | 'children' | 'style'
 > & {
   children: React.ReactNode
+  /** The view transition class it leaves with; by default, held until the arriving screen covers it. */
+  exit?: string
   /** The wait already outlasted a beat before this skeleton mounted: it shows at once. */
   hasWaited?: boolean
   /** What is awaited, said to a screen reader once the wait outlasts a beat. */
@@ -50,6 +52,7 @@ type SkeletonProps = Omit<
 export const Skeleton: React.FC<SkeletonProps> = ({
   children,
   className,
+  exit = 'fade-leave',
   hasWaited = false,
   label,
   ...props
@@ -72,7 +75,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
 
   return (
     <>
-      <ViewTransition default='none' exit='fade-leave'>
+      <ViewTransition default='none' exit={exit}>
         <div
           {...props}
           aria-hidden='true'
@@ -86,3 +89,16 @@ export const Skeleton: React.FC<SkeletonProps> = ({
     </>
   )
 }
+
+type WaitingWordsProps = Omit<SkeletonProps, 'children'>
+
+/**
+ * The wait said in words where the screen to come has no known shape yet:
+ * no block promises a layout that may never land.
+ */
+export const WaitingWords: React.FC<WaitingWordsProps> = (props) => (
+  // Words cover nothing: they leave at once rather than linger over the text arriving where they stood.
+  <Skeleton exit='words-leave' {...props}>
+    <p className='waiting-words'>{props.label}</p>
+  </Skeleton>
+)

@@ -1,4 +1,5 @@
 import type React from 'react'
+import { ViewTransition } from 'react'
 
 import './main.sass'
 
@@ -22,12 +23,15 @@ const keepBackgroundClicksInert = (
 export const Main: React.FC<
   Omit<React.ComponentProps<'main'>, 'id' | 'onMouseDown' | 'tabIndex'>
 > = (props) => (
-  <main
-    {...props}
-    id={MAIN_ID}
-    onMouseDown={keepBackgroundClicksInert}
-    tabIndex={-1}
-  />
+  // Arriving in place of the page's skeleton, it fades in over the one leaving.
+  <ViewTransition default='none' enter='fade-reveal'>
+    <main
+      {...props}
+      id={MAIN_ID}
+      onMouseDown={keepBackgroundClicksInert}
+      tabIndex={-1}
+    />
+  </ViewTransition>
 )
 
 /** Moves focus to the page's landmark, as the skip link and a navigation do. */

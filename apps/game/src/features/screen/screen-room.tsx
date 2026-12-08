@@ -1,8 +1,10 @@
 import type React from 'react'
 import {
   Suspense,
+  startTransition,
   useEffect,
   useEffectEvent,
+  useLayoutEffect,
   useRef,
   useState,
   ViewTransition
@@ -31,6 +33,7 @@ import { useTranslate } from '@/presentation/i18n/i18n-provider'
 import { AnnouncementBand } from './announcement-band'
 import { RoomWall } from './room-wall'
 import { ScreenNotice } from './screen-notice'
+import { ScreenPageSkeleton } from './screen-page-skeleton'
 import { SeatRoster } from './seat-roster'
 
 import './screen-room.sass'
@@ -45,6 +48,8 @@ const ROOM_LOST_CODES: ReadonlySet<ProtocolErrorCode> = new Set([
 type ScreenRoomProps = {
   /** The game picked on the game choice, asked of the room once on arrival; `null` to play on. */
   askedGame: GameId | null
+  /** The game the room plays before it answers: `null` for a room taken back, whose game only the room knows. */
+  knownGame: GameId | null
   /** Called with the game the room plays, whenever it changes. */
   onGame: (game: GameId) => void
   /** Called once the server no longer holds this room for this display. */
@@ -55,6 +60,7 @@ type ScreenRoomProps = {
 /** The room on the display: its lettering and its seats on the alcove's back wall, the game's scene in front of them, and the announcement band at the glass. */
 export const ScreenRoom: React.FC<ScreenRoomProps> = ({
   askedGame,
+  knownGame,
   onGame,
   onRoomLost,
   room
@@ -67,7 +73,7 @@ export const ScreenRoom: React.FC<ScreenRoomProps> = ({
   /** Bumped when the display stops a game: the scene starts over, gathering. */
   const [sceneRun, setSceneRun] = useState(0)
   const isGameAsked = useRef(askedGame !== null)
-  const gameId = roomView?.game ?? askedGame ?? DEFAULT_GAME_ID
+  const gameId = roomView?.game ?? knownGame ?? DEFAULT_GAME_ID
   const game = games[gameId]
   const { sound } = useDisplaySound()
   const mood: MusicMood =
@@ -87,7 +93,10 @@ export const ScreenRoom: React.FC<ScreenRoomProps> = ({
     credentials: { role: 'screen', screenToken: room.screenToken },
     eventSchema: screenEventSchema,
     onEvent: (event) => {
-      if (event.type === 'room.updated') {
+      if (event.type === 'room.updated' && roomView === null) {
+        // A transition, so the skeleton of a room taken back cross-fades into it.
+        startTransition(() => setRoomView(event))
+      } else if (event.type === 'room.updated') {
         setRoomView(event)
       } else {
         gameEvents.publish(event)
@@ -98,7 +107,8 @@ export const ScreenRoom: React.FC<ScreenRoomProps> = ({
 
   const tellGame = useEffectEvent(onGame)
 
-  useEffect(() => {
+  // Before the paint, so the page never shows one frame in the last game's colours.
+  useLayoutEffect(() => {
     tellGame(gameId)
   }, [gameId])
 
@@ -149,6 +159,10 @@ export const ScreenRoom: React.FC<ScreenRoomProps> = ({
         onAction={reloadPage}
       />
     )
+  }
+
+  if (roomView === null && knownGame === null) {
+    return <ScreenPageSkeleton game={null} isTuned />
   }
 
   return (

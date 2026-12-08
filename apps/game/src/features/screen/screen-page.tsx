@@ -28,7 +28,9 @@ export const ScreenPage: React.FC = () => {
         className='screen-page'
         data-game={roomGame ?? askedGame ?? DEFAULT_GAME_ID}
       >
-        {state.kind === 'opening' && <ScreenPageSkeleton isTuned />}
+        {state.kind === 'opening' && (
+          <ScreenPageSkeleton game={askedGame ?? DEFAULT_GAME_ID} isTuned />
+        )}
         {state.kind === 'failed' && (
           <ScreenNotice
             action={translate('screen.retry')}
@@ -40,6 +42,9 @@ export const ScreenPage: React.FC = () => {
           <ScreenRoom
             askedGame={askedGame}
             key={state.room.code}
+            knownGame={
+              askedGame ?? (state.isTakenBack ? null : DEFAULT_GAME_ID)
+            }
             onGame={setRoomGame}
             onRoomLost={openAnother}
             room={state.room}
