@@ -116,3 +116,19 @@ list of the repository's secrets with today's date beside both.
 | `the Bitwarden CLI did not answer`                                              | `bw` is not installed or not on the `PATH`: `pnpm add -g @bitwarden/cli`.                                                                                                       |
 | `Bitwarden: reading … from the default Bitwarden CLI profile` on a work machine | `~/bitwarden-personal` does not exist, so the work account was asked: stop, and do the setup above.                                                                             |
 | `could not set CLOUDFLARE_…`                                                    | The `Github PAT` token expired or lacks _Secrets · Read and write_ on the repository: renew it.                                                                                 |
+
+## Add a secret
+
+A value the project needs and nobody else may read — a Worker's admin key, a
+private signing key — enters Bitwarden before anything else, because
+Cloudflare and GitHub never give a secret back.
+
+1. In the personal Bitwarden, folder `Projects`, create a login item named
+   `<project> <VARIABLE>` (`arbor ADMIN_KEY`). When the values differ per
+   environment, every item names its own, production included
+   (`melee ADMIN_TOKEN production`, `melee ADMIN_TOKEN dev`): `bw get` matches
+   a name as a substring. Its password is the value; for a random one,
+   Bitwarden's generator at 40 characters or more.
+2. Hand it on: to the Worker (`pnpm worker:secret`, [hosting.md](hosting.md),
+   _Worker secrets_), and
+   to the gitignored `apps/server/.dev.vars` for local dev.

@@ -38,6 +38,20 @@ After any change to `wrangler.jsonc`, regenerate the binding types and commit
 pnpm --filter @parallax/server cf-typegen
 ```
 
+## Worker secrets
+
+A value the Worker reads at run time is a Worker secret, set from its
+Bitwarden entry ([secrets.md](secrets.md), _Add a secret_):
+
+```powershell
+pnpm worker:secret <NAME> "<entry>"
+```
+
+Expected: Wrangler's `Success! Uploaded secret <NAME>`, then
+`worker:secret: <NAME> set from "<entry>"`. The value goes from Bitwarden to
+Wrangler without being printed; `--dry-run` checks both entries and sets
+nothing.
+
 ## Deploy by hand
 
 The last resort, when CI cannot deploy: from a clean clone of `main` only (it

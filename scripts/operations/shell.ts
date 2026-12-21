@@ -62,6 +62,13 @@ export const readCommandAfterPrompt = (
   return { ok: result.status === 0, stdout: (result.stdout ?? '').trim() }
 }
 
+/** Prints `usage` and exits 0 when the command line holds `--help` or `-h`: every entry point calls it first. */
+export const exitOnHelp = (usage: string) => {
+  if (!process.argv.includes('--help') && !process.argv.includes('-h')) return
+  process.stdout.write(`${usage}\n`)
+  process.exit(0)
+}
+
 export const exitWithError = (scope: string, message: string): never => {
   process.stderr.write(`${scope}: ${message}\n`)
   process.exit(1)

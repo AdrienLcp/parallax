@@ -1,12 +1,23 @@
 import { readSecret } from './bitwarden.ts'
 import { HOSTING } from './hosting.ts'
 import { SECRET_ENTRIES } from './secret-entries.ts'
-import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
+import {
+  exitOnHelp,
+  exitWithError,
+  printStep,
+  readCommand,
+  runCommand
+} from './shell.ts'
 
-/**
- * `pnpm secrets:sync` — writes the repository secrets the CI deploy reads,
- * from the personal Bitwarden account. Run it after renewing a token.
- */
+exitOnHelp(`pnpm secrets:sync — writes the GitHub repository secrets the CI deploy reads
+(CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN), from the personal Bitwarden
+account. Run it for a new repository, or after renewing the Cloudflare token.
+
+Usage: pnpm secrets:sync [-h, --help]
+
+Needs the Bitwarden CLI set up and the entries listed in
+docs/operations/secrets.md. Writes the repository's secrets on GitHub.
+Exits 0 once both are set, 1 when a secret cannot be read or written.`)
 
 const SCOPE = 'secrets:sync'
 

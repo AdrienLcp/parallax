@@ -20,6 +20,7 @@
   "private": true,
   "scripts": {
     "build": "pnpm -r build",
+    "ci:watch": "node scripts/operations/ci-watch.ts",
     "deps:upgrade": "corepack use pnpm@latest && pnpm -r up -L && biome migrate --write",
     "dev": "pnpm --parallel --filter @parallax/server --filter @parallax/game dev",
     "fake-phones": "node scripts/fake-phones.ts",
@@ -30,7 +31,8 @@
     "spell": "cspell --no-progress --gitignore \"**\"",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r --parallel typecheck && tsc --noEmit -p tsconfig.root.json",
-    "validate": "pnpm lint:ci && pnpm spell && pnpm build && pnpm test"
+    "validate": "pnpm lint:ci && pnpm spell && pnpm build && pnpm test",
+    "worker:secret": "node scripts/operations/worker-secret.ts"
   },
   "type": "module",
   "version": "0.1.0"
