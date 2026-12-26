@@ -11,10 +11,7 @@ import {
 import { API_ROUTES } from '@parallax/protocol/routes'
 
 export type OpenRoomError =
-  | HttpErrorCode
-  | 'aborted'
-  | 'network'
-  | 'unexpected_response'
+  HttpErrorCode | 'aborted' | 'network' | 'unexpected_response'
 
 /** Opens a fresh room for this display on a game; only the answer carries its screen token. */
 export const openRoom = async (

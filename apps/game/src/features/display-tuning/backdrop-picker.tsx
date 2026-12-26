@@ -1,5 +1,5 @@
 import type React from 'react'
-import { Radio, RadioGroup } from 'react-aria-components'
+import { RadioButton, RadioField, RadioGroup } from 'react-aria-components'
 
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
@@ -41,18 +41,21 @@ export const BackdropPicker: React.FC<BackdropPickerProps> = ({
         value={preset}
       >
         {BACKDROP_PRESETS.map((preset) => (
-          <Radio
+          <RadioField
             aria-label={translate(`tuning.backdrops.${preset}`)}
-            className='backdrop-swatch'
             key={preset}
-            style={{ '--swatch': backdropColorOf(preset) }}
             value={preset}
           >
-            <span
-              className='swatch-chip'
-              title={translate(`tuning.backdrops.${preset}`)}
-            />
-          </Radio>
+            <RadioButton
+              className='backdrop-swatch'
+              style={{ '--swatch': backdropColorOf(preset) }}
+            >
+              <span
+                className='swatch-chip'
+                title={translate(`tuning.backdrops.${preset}`)}
+              />
+            </RadioButton>
+          </RadioField>
         ))}
       </RadioGroup>
       <label

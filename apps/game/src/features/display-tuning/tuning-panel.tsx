@@ -1,5 +1,11 @@
 import type React from 'react'
-import { Button, Radio, RadioGroup, ToggleButton } from 'react-aria-components'
+import {
+  Button,
+  RadioButton,
+  RadioField,
+  RadioGroup,
+  ToggleButton
+} from 'react-aria-components'
 
 import { ORBIT_MODES } from '@/features/games/sumo/arena-orbit'
 import type { ArenaTuning } from '@/features/games/sumo/arena-tuning'
@@ -153,9 +159,11 @@ export const TuningPanel: React.FC<TuningPanelProps> = ({
           value={motion.orbit}
         >
           {ORBIT_MODES.map((mode) => (
-            <Radio className='tuning-segment' key={mode} value={mode}>
-              {translate(`tuning.orbits.${mode}`)}
-            </Radio>
+            <RadioField key={mode} value={mode}>
+              <RadioButton className='tuning-segment'>
+                {translate(`tuning.orbits.${mode}`)}
+              </RadioButton>
+            </RadioField>
           ))}
         </RadioGroup>
         <TuningSlider

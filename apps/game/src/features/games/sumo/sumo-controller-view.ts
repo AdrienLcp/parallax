@@ -12,11 +12,7 @@ import { SUMO_TUNING } from './sumo-tuning'
  * - `matchWon` — that round was the one that won the match
  */
 export type SumoControllerView =
-  | 'lobby'
-  | 'matchWon'
-  | 'out'
-  | 'playing'
-  | 'roundWon'
+  'lobby' | 'matchWon' | 'out' | 'playing' | 'roundWon'
 
 /** The view for `seatId`, from the last state the screen sent (`null` before the first). */
 export const sumoControllerView = ({

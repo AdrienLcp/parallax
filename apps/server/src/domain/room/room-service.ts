@@ -10,9 +10,7 @@ import type { RoomStore } from './room-store'
 import { releasedSeats } from './seat-release'
 
 export type AdmissionRefusal =
-  | 'room_full'
-  | 'room_not_found'
-  | 'screen_token_invalid'
+  'room_full' | 'room_not_found' | 'screen_token_invalid'
 
 export const openRoom = (
   store: RoomStore,

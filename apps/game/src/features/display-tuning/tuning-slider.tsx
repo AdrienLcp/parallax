@@ -12,11 +12,7 @@ import type { NumberRange } from './display-tuning'
 
 /** How a slider writes its value: an angle, a speed, a share, a factor, or a plain number. */
 export type TuningValueFormat =
-  | 'decimal'
-  | 'degrees'
-  | 'degreesPerSecond'
-  | 'percent'
-  | 'times'
+  'decimal' | 'degrees' | 'degreesPerSecond' | 'percent' | 'times'
 
 const formatTuningValue = ({
   format,
