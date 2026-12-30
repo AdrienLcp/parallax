@@ -11,6 +11,27 @@
         ],
         "createdAt": "2026-11-23T16:27:59.722Z",
         "reason": "Claude triage: the outer rounded box is the mock's phone bezel (.device), not a card; the pill and plaque inside are the controller's own UI"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "apps/game/.impeccable/mocks/alcove-sumo/index.html"
+        ],
+        "createdAt": "2026-11-24T19:07:02.810Z",
+        "reason": "agent triage: the enamel inset filet of the room plaque (DESIGN.md Plaque inlay) read through sumo.css; the index has no glow"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "big shoulders",
+        "createdAt": "2026-11-26T15:55:36.429Z",
+        "reason": "Claude: the app's own Big Shoulders Display file, aliased in a mock"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "barlow sc",
+        "createdAt": "2026-11-26T15:55:37.095Z",
+        "reason": "Claude: the app's own Barlow Semi Condensed files, aliased in a mock"
       }
     ]
   }

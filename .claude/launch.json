@@ -5,6 +5,143 @@
       "port": 5560,
       "runtimeArgs": ["pnpm", "dev"],
       "runtimeExecutable": "corepack"
+    },
+    {
+      "name": "design-mocks",
+      "port": 5599,
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5599",
+        "--directory",
+        "apps/game/.impeccable/mocks/directions"
+      ],
+      "runtimeExecutable": "python"
+    },
+    {
+      "name": "design-mocks-b",
+      "port": 5598,
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5598",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "apps/game/.impeccable/mocks/session-b"
+      ],
+      "runtimeExecutable": "python"
+    },
+    {
+      "name": "design-mocks-alcove",
+      "port": 5597,
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5597",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "apps/game/.impeccable/mocks/alcove"
+      ],
+      "runtimeExecutable": "python"
+    },
+    {
+      "name": "design-mocks-pince",
+      "port": 5596,
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5596",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "apps/game/.impeccable/mocks/pince"
+      ],
+      "runtimeExecutable": "python"
+    },
+    {
+      "autoPort": false,
+      "name": "design-mocks-tour",
+      "port": 5592,
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5592",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "apps/game/.impeccable/mocks/tour"
+      ],
+      "runtimeExecutable": "python"
+    },
+    {
+      "autoPort": false,
+      "name": "design-mocks-alcove-sumo",
+      "port": 5595,
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5595",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "apps/game/.impeccable/mocks/alcove-sumo"
+      ],
+      "runtimeExecutable": "python"
+    },
+    {
+      "autoPort": false,
+      "name": "design-mocks-tour-v2",
+      "port": 5591,
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5591",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "apps/game/.impeccable/mocks/tour-v2"
+      ],
+      "runtimeExecutable": "python"
+    },
+    {
+      "autoPort": false,
+      "name": "parallax-vite-5562",
+      "port": 5562,
+      "runtimeArgs": [
+        "pnpm",
+        "--filter",
+        "@parallax/game",
+        "exec",
+        "vite",
+        "--port",
+        "5562",
+        "--strictPort"
+      ],
+      "runtimeExecutable": "corepack"
+    },
+    {
+      "autoPort": false,
+      "name": "design-mocks-terre",
+      "port": 5589,
+      "runtimeArgs": [
+        "apps/game/.impeccable/mocks/terre/serve.py",
+        "5589",
+        "apps/game/.impeccable/mocks/terre"
+      ],
+      "runtimeExecutable": "python"
+    },
+    {
+      "autoPort": false,
+      "name": "design-mocks-vaisseaux",
+      "port": 5588,
+      "runtimeArgs": [
+        "apps/game/.impeccable/mocks/vaisseaux/serve.py",
+        "5588",
+        "apps/game/.impeccable/mocks/vaisseaux"
+      ],
+      "runtimeExecutable": "python"
     }
   ],
   "version": "0.0.1"

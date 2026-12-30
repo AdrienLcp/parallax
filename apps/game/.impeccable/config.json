@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/session-b/plan.html"
+        ],
+        "createdAt": "2026-11-23T21:24:49.332Z",
+        "reason": "agent decision: the 3D capture is hidden only on alternate beats of the SVG/3D toggle demo, then shown at full opacity"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/pince/reglage.html"
+        ],
+        "createdAt": "2026-11-25T09:39:21.190Z",
+        "reason": "Claude: calibration probe reuses the forain light backdrop #f2e8d4 that Adrien kept after comparing dark and light mocks on the unit"
+      }
+    ]
+  }
+}
