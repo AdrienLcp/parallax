@@ -24,6 +24,7 @@ the state was refused (the message says which), `2` a bad option; `ci:watch --no
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------- |
 | `pnpm ship`                           | Push `main` and follow the CI run that deploys it; to deploy                                               | pushes `main`                |
 | `pnpm ci:watch [<sha>]`               | The CI run of a commit, job by job, and the failing log when it is red; after a push, or to read a failure | nothing                      |
+| `pnpm storage [--alert-at <percent>]` | What each project holds of the 5 GB the Cloudflare account shares; to see who fills it                     | nothing                      |
 | `pnpm secrets:sync`                   | The CI's Cloudflare secrets, from Bitwarden; for a new repository or a renewed token                       | GitHub repository secrets    |
 | `pnpm worker:secret <NAME> "<entry>"` | A secret the Worker reads, from its Bitwarden entry; after adding or renewing one                          | the Worker's secret          |
 | `pnpm deps:upgrade`                   | Every dependency, pnpm and Biome's config to their latest; when updating them                              | `package.json`, the lockfile |

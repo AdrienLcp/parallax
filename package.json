@@ -29,6 +29,7 @@
     "secrets:sync": "node scripts/operations/sync-secrets.ts",
     "ship": "node scripts/operations/ship.ts",
     "spell": "cspell --no-progress --gitignore \"**\"",
+    "storage": "node scripts/operations/storage.ts",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r --parallel typecheck && tsc --noEmit -p tsconfig.root.json",
     "validate": "pnpm lint:ci && pnpm spell && pnpm build && pnpm test",
