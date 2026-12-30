@@ -1,3 +1,4 @@
+import { exports } from 'cloudflare:workers'
 import { Hono } from 'hono'
 
 import { roomsOf } from '@/infrastructure/durable-objects/rooms-namespace'
@@ -14,7 +15,7 @@ export const createApp = (): WorkerApp => {
   const app: WorkerApp = new Hono()
 
   app.use(async (context, next) => {
-    context.set('rooms', roomsOf(context.env.ROOMS))
+    context.set('rooms', roomsOf(exports.RoomObject))
     await next()
   })
 

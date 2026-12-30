@@ -5,7 +5,7 @@ import { PROTOCOL_VERSION } from '../packages/protocol/src/version.ts'
 const HELP = `pnpm fake-phones <CODE> — fake players for a local room, playing sumo.
 
 Stands in for phones while a display runs on \`corepack pnpm dev\`: each fake
-phone opens its own socket on the local wrangler, takes a seat, marks it
+phone opens its own socket on the local Worker, takes a seat, marks it
 ready (again after each match), pings every 4 s, sends a stick every 50 ms at
 0.45 magnitude (at 1 almost every round ends in a draw) and a rare dash.
 Only sumo inputs: the other games ignore them.
@@ -17,7 +17,7 @@ Options:
   <CODE>         The room code the display shows (4 letters, case forgiven).
   --players N    How many fake phones, 1 to 6 (default 3).
   --seconds N    Stop after N seconds; 0 runs until Ctrl+C (default 0).
-  --port N       The local wrangler port (default 8798). Only 127.0.0.1.
+  --port N       The local Worker port (default 8798). Only 127.0.0.1.
   --dry-run      Print the sockets and frames it would open and send, connect to nothing.
   --help         This text.
 
@@ -93,7 +93,7 @@ if (!Number.isFinite(seconds) || seconds < 0) {
   fail('--seconds takes 0 or more', 2)
 }
 
-// wrangler listens on IPv4 only: `localhost` may resolve to ::1 and never connect
+// The Worker listens on IPv4 only: `localhost` may resolve to ::1 and never connect
 const url = `ws://127.0.0.1:${port}/ws/rooms/${code}`
 const sessionIdOf = (phone: number) => `fake-${process.pid}-phone-${phone}`
 const helloOf = (phone: number) => ({
@@ -203,7 +203,7 @@ const startPhone = (phone: number) => {
   })
 
   socket.addEventListener('close', () => {
-    report.error ??= 'the socket closed (wrangler restarted?)'
+    report.error ??= 'the socket closed (the Worker restarted?)'
     summarizeAndExit()
   })
 

@@ -7,20 +7,22 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@cloudflare/vitest-plugin": "^1.13.2",
     "@types/node": "^26.6.12",
-    "vitest": "^5.1.2",
-    "wrangler": "^4.177.0"
+    "cf": "^1.4.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "name": "@parallax/server",
   "private": true,
   "scripts": {
-    "build": "wrangler types --check && tsc --noEmit && wrangler deploy --dry-run --outdir dist",
-    "cf-typegen": "wrangler types",
-    "deploy": "wrangler deploy",
-    "dev": "node -e \"require('node:fs').mkdirSync('.wrangler/dev-assets', { recursive: true })\" && wrangler dev --assets .wrangler/dev-assets",
-    "test": "vitest run",
+    "build": "pnpm typecheck && cf build && cf deploy --prebuilt --dry-run",
+    "deploy": "cf deploy --prebuilt",
+    "dev": "cf dev",
+    "test": "vitest run && vitest run --config vitest.workerd.config.ts",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "cf workers types --quiet && tsc --noEmit"
   },
   "type": "module",
   "version": "0.1.0"

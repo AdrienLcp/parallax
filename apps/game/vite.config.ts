@@ -15,7 +15,7 @@ import { API_PREFIX, SOCKET_PREFIX } from '@parallax/protocol/routes'
 import { REGIONAL_LOCALES } from './src/presentation/i18n/regional-locales.ts'
 import { themeStore } from './src/theme.ts'
 
-/** `wrangler dev` of `apps/server`: its `dev.port` in `wrangler.jsonc`. */
+/** `cf dev` of `apps/server`: the port in its `vite.config.ts`. */
 const WORKER_DEV_ORIGIN = 'http://localhost:8798'
 
 /**

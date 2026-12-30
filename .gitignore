@@ -7,8 +7,8 @@ node_modules
 
 .claude/settings.local.json
 
-# Wrangler's local state: the Durable Objects' SQLite files and build cache.
-.wrangler
+# cf's build output, its generated types, and the Durable Objects' local SQLite files.
+.cloudflare
 *.dev.vars
 
 # Impeccable session cache; its mocks/, review/ and questions/ carry their own ignore files.

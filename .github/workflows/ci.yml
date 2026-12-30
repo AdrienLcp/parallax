@@ -16,6 +16,7 @@ jobs:
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_SEND_TELEMETRY: 'false'
     steps:
       - uses: actions/checkout@v7
 
@@ -47,7 +48,7 @@ jobs:
       # back. `pnpm secrets:sync` sets the secrets; a fork without them skips.
       - name: Deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && env.CLOUDFLARE_API_TOKEN != ''
-        run: pnpm --filter @parallax/server exec wrangler deploy
+        run: pnpm --filter @parallax/server run deploy
 
   # Workflows break at run time: a typo in an expression or a context passes
   # as plain YAML and only fails when the step is reached.

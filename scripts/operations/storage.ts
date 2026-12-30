@@ -1,7 +1,9 @@
 import { parseArgs } from 'node:util'
 
+import { readSecret } from './bitwarden.ts'
 import { HOSTING } from './hosting.ts'
-import { exitWithError, printStep, readCommand } from './shell.ts'
+import { SECRET_ENTRIES } from './secret-entries.ts'
+import { exitWithError, printStep } from './shell.ts'
 
 const SCOPE = 'storage'
 
@@ -15,7 +17,8 @@ Usage: pnpm storage [--alert-at <percent>]
   --alert-at <percent>  the share of the quota that fails the run (default: 50)
   -h, --help            this help
 
-Reads the token in CLOUDFLARE_API_TOKEN, or the one of \`wrangler login\`.
+Reads the token in CLOUDFLARE_API_TOKEN, or the Bitwarden entry
+"${SECRET_ENTRIES.cloudflareToken}" once unlocked (docs/operations/secrets.md).
 Reads Cloudflare only; changes nothing.
 Exits 0 under the threshold, 1 from it on or when Cloudflare cannot be read, 2
 on a bad option. Fresco's docs/operations/hosting.md, Storage, says what to do
@@ -55,18 +58,15 @@ if (!(alertAt > 0 && alertAt <= 100)) {
   refuse('--alert-at takes a percentage, above 0 and up to 100')
 }
 
-// Wrangler prints a banner too, and nothing but it when the login has expired.
-const readLoginToken = () =>
-  /^[\w.-]{30,}/m.exec(
-    readCommand('pnpm exec wrangler auth token', {
-      cwd: HOSTING.workerDirectory
-    }).stdout
-  )?.[0]
+const readBitwardenToken = () => {
+  const secret = readSecret(SECRET_ENTRIES.cloudflareToken)
 
-const token =
-  process.env.CLOUDFLARE_API_TOKEN ||
-  readLoginToken() ||
-  exitWithError(SCOPE, 'no Cloudflare token: run `wrangler login` first')
+  return secret.status === 'success'
+    ? secret.data
+    : exitWithError(SCOPE, secret.error)
+}
+
+const token = process.env.CLOUDFLARE_API_TOKEN || readBitwardenToken()
 
 const askCloudflare = async (
   path: string,

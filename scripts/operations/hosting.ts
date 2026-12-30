@@ -5,8 +5,8 @@ export const HOSTING = {
   cloudflareZoneId: '7287a21bea71667f9344cb4f80087729',
   githubRepository: 'AdrienLcp/parallax',
   publicDomain: 'parallax.adrienlcp.com',
-  /** Where wrangler and wrangler.jsonc live: the Worker's app in this monorepo. */
+  /** Where cf and cloudflare.config.ts live: the Worker's app in this monorepo. */
   workerDirectory: 'apps/server',
-  /** `name` in `apps/server/wrangler.jsonc`. */
+  /** `name` in `apps/server/cloudflare.config.ts`. */
   workerName: 'parallax'
 } as const

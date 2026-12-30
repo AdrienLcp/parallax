@@ -31,16 +31,15 @@ clear of them is preferred. The rest (flat lettering, checks on the unit):
 
 ## Running it
 
-- `corepack pnpm dev`: wrangler on `:8798` (about 30 s on first start, with an empty assets folder so a `vite build` does not reload it and drop the rooms; `:8798/` answers 404) and Vite on
+- `corepack pnpm dev`: the Worker on `:8798` (`cf dev`, without the built app, so a `vite build` does not reload it and drop the rooms; `:8798/` answers 404) and Vite on
   `:5560`, which proxies `/api` and `/ws` to it. Restart Vite after adding a
   dependency.
 - The design mocks' servers (`design-mocks-*` in `.claude/launch.json`,
   `python -m http.server`) send no cache headers, so Adrien's browser keeps
   the old CSS and JS: bump a `?v=` on the page's stylesheet and module import
   after each change.
-- After any change to `apps/server/wrangler.jsonc`:
-  `corepack pnpm --filter @parallax/server cf-typegen`. The server build runs
-  `wrangler types --check` and fails otherwise.
+- The Worker's binding types follow `apps/server/cloudflare.config.ts`:
+  `typecheck` generates them in `.cloudflare`, outside git.
 - A page for the unit fills the whole F11 window: the camera frames the box
   that holds the canvas, so a canvas in a thumbnail, a padded page or a page
   that scrolls stands the scene off the alcove. Such a page shows the canvas

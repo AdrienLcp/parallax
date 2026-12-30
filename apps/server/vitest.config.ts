@@ -9,6 +9,8 @@ export default defineConfig({
     }
   },
   test: {
+    // Those run inside workerd: vitest.workerd.config.ts.
+    exclude: ['src/**/*.workerd.test.ts'],
     include: ['src/**/*.test.ts'],
     name: 'server'
   }

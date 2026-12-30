@@ -2,7 +2,7 @@
 
 One Cloudflare Worker serves everything: the built game as static assets, and
 `/api/*` and `/ws/*` through its code. All of it is declared in
-`apps/server/wrangler.jsonc`; there is no staging, every push to `main` that
+`apps/server/cloudflare.config.ts`; there is no staging, every push to `main` that
 passes CI goes live.
 
 | Piece         | Provider                                | Identifier                                                                 |
@@ -22,8 +22,8 @@ The app is private: every response carries `X-Robots-Tag: noindex`
 
 ## Create or recreate it
 
-Nothing to run apart from a deploy: `wrangler deploy` creates the Worker if it
-is missing, applies the Durable Object migrations, and creates the custom
+Nothing to run apart from a deploy: `cf deploy` creates the Worker if it
+is missing, creates any new Durable Object class, and creates the custom
 domain with its DNS record. After deleting the Worker by mistake, re-run the
 last CI run (`gh run rerun <id>`) or deploy by hand (below). The domain
 answers once its certificate is issued, a few minutes after the first deploy.
@@ -31,12 +31,8 @@ answers once its certificate is issued, a few minutes after the first deploy.
 Rate limit namespace ids are account-wide: `2001` must stay unused by the
 other Workers of the account (melee holds the 1000s).
 
-After any change to `wrangler.jsonc`, regenerate the binding types and commit
-`apps/server/worker-configuration.d.ts` (the server build checks them):
-
-```powershell
-pnpm --filter @parallax/server cf-typegen
-```
+The binding types follow `cloudflare.config.ts` by themselves: `typecheck`
+generates them in `apps/server/.cloudflare`, outside git.
 
 ## Worker secrets
 
@@ -47,9 +43,8 @@ Bitwarden entry ([secrets.md](secrets.md), _Add a secret_):
 pnpm worker:secret <NAME> "<entry>"
 ```
 
-Expected: Wrangler's `Success! Uploaded secret <NAME>`, then
-`worker:secret: <NAME> set from "<entry>"`. The value goes from Bitwarden to
-Wrangler without being printed; `--dry-run` checks both entries and sets
+Expected: `worker:secret: <NAME> set from "<entry>"`. The value goes from Bitwarden to
+`cf` without being printed; `--dry-run` checks both entries and sets
 nothing.
 
 ## Deploy by hand
@@ -63,7 +58,7 @@ pnpm install --frozen-lockfile; pnpm build
 ```
 
 ```powershell
-$env:CLOUDFLARE_ACCOUNT_ID = "431a529079f2d76802b95056e39950f0"; $env:CLOUDFLARE_API_TOKEN = bw get password "Cloudflare Pages token"; pnpm --filter @parallax/server exec wrangler deploy
+$env:CLOUDFLARE_ACCOUNT_ID = "431a529079f2d76802b95056e39950f0"; $env:CLOUDFLARE_API_TOKEN = bw get password "Cloudflare Pages token"; pnpm --filter @parallax/server run deploy
 ```
 
 Expected: `Uploaded parallax`, `Deployed parallax triggers`, then

@@ -1,8 +1,5 @@
-import { mkdirSync } from 'node:fs'
-import { resolve } from 'node:path'
-
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { createTestHarness } from 'wrangler'
+import { exports } from 'cloudflare:workers'
+import { describe, expect, it } from 'vitest'
 
 import type { Credentials } from '@parallax/protocol/client-message'
 import {
@@ -18,21 +15,14 @@ import {
 import { screenRoomMessageSchema } from '@parallax/protocol/server-message'
 import { PROTOCOL_VERSION } from '@parallax/protocol/version'
 
-const WORKERD_START_TIMEOUT_MS = 120_000
+const WORKER_ORIGIN = 'https://parallax.adrienlcp.com'
 const FRAME_TIMEOUT_MS = 5000
 
-mkdirSync(resolve(import.meta.dirname, '../../../../game/dist'), {
-  recursive: true
-})
-
-const server = createTestHarness({
-  workers: [
-    { configPath: resolve(import.meta.dirname, '../../../wrangler.jsonc') }
-  ]
-})
+const request = (path: string, init?: RequestInit): Promise<Response> =>
+  exports.default.fetch(new URL(path, WORKER_ORIGIN), init)
 
 const openRoom = async () => {
-  const response = await server.fetch(API_ROUTES.rooms, { method: 'POST' })
+  const response = await request(API_ROUTES.rooms, { method: 'POST' })
 
   expect(response.status).toBe(201)
 
@@ -41,7 +31,7 @@ const openRoom = async () => {
 
 /** A socket on the room that said hello, and the frames it hears, in order. */
 const joinRoom = async (code: string, credentials: Credentials) => {
-  const upgraded = await server.fetch(fillRoute(ROOM_SOCKET_ROUTE, { code }), {
+  const upgraded = await request(fillRoute(ROOM_SOCKET_ROUTE, { code }), {
     headers: { Upgrade: 'websocket' }
   })
   const socket = upgraded.webSocket
@@ -107,11 +97,8 @@ const ofType = (type: string) => (frame: unknown) =>
   frame.type === type
 
 describe('worker API', () => {
-  beforeAll(() => server.listen(), WORKERD_START_TIMEOUT_MS)
-  afterAll(() => server.close(), WORKERD_START_TIMEOUT_MS)
-
   it('answers its health', async () => {
-    const response = await server.fetch(API_ROUTES.health)
+    const response = await request(API_ROUTES.health)
 
     expect(healthResponseSchema.parse(await response.json())).toEqual({
       protocolVersion: PROTOCOL_VERSION,
@@ -120,7 +107,7 @@ describe('worker API', () => {
   })
 
   it('answers 404 with a code on an unknown API path', async () => {
-    const response = await server.fetch('/api/nothing-here')
+    const response = await request('/api/nothing-here')
 
     expect(response.status).toBe(404)
     expect(apiErrorResponseSchema.parse(await response.json()).code).toBe(
@@ -226,7 +213,7 @@ describe('worker API', () => {
     const statuses: number[] = []
 
     for (let attempt = 0; attempt < 12; attempt++) {
-      const response = await server.fetch(API_ROUTES.rooms, { method: 'POST' })
+      const response = await request(API_ROUTES.rooms, { method: 'POST' })
       statuses.push(response.status)
 
       if (response.status === 429) {
