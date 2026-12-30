@@ -1,9 +1,11 @@
 import {
   generatePath,
+  isRouteErrorResponse,
   type PathParam,
   useLocation,
   useNavigation,
   useParams,
+  useRouteError,
   useSearchParams
 } from 'react-router'
 
@@ -67,4 +69,18 @@ export const useRoomCodeParam = (): RoomCode | null => {
   const parsed = roomCodeSchema.safeParse(roomCode)
 
   return parsed.success ? parsed.data : null
+}
+
+/** The address asked for, named back by the not-found page. */
+export const useCurrentPath = (): string => useLocation().pathname
+
+/** What broke, in one line: shown so it can be reported. */
+export const useRouteFailure = (): string => {
+  const error = useRouteError()
+
+  if (isRouteErrorResponse(error)) {
+    return `${error.status} ${error.statusText}`.trim()
+  }
+
+  return error instanceof Error ? error.message : String(error)
 }

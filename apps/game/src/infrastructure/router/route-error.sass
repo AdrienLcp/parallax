@@ -1,0 +1,51 @@
+@use '../../presentation/styles/typography'
+
+@layer components
+  .route-error
+    align-content: center
+    animation: route-error-arrive var(--transition-base, 0s) var(--ease-out) both
+    display: grid
+    flex: 1
+    gap: var(--space-l)
+    justify-items: center
+    padding-block: var(--page-padding-block-start) var(--page-padding-block-end)
+    padding-inline: var(--gutter-left) var(--gutter-right)
+    text-align: center
+
+    .route-error-title
+      @include typography.title
+
+    .route-error-message
+      @include typography.prose
+
+      max-inline-size: var(--measure)
+
+    .route-error-reload
+      @include typography.display
+
+      background: var(--ink)
+      border: 0
+      border-radius: var(--radius-pill)
+      color: var(--ground)
+      cursor: pointer
+      font-size: var(--text-l)
+      min-block-size: var(--control-height)
+      padding-inline: var(--space-2xl)
+      transition: background-color var(--transition-fast) var(--ease-out), scale var(--transition-fast) var(--ease-out)
+
+      &[data-hovered]
+        background: var(--ink-muted)
+
+      &[data-pressed]
+        scale: 0.96
+
+    .route-error-detail
+      @include typography.small
+
+      color: var(--ink-muted)
+      max-inline-size: var(--measure)
+      overflow-wrap: anywhere
+
+  @keyframes route-error-arrive
+    from
+      opacity: 0

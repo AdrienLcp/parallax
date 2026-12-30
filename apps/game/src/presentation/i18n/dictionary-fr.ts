@@ -36,6 +36,12 @@ export default defineDictionary({
       won: '{seat} gagne · {points}'
     }
   },
+  crash: {
+    message:
+      'La page a rencontré un problème. Rechargez-la, ou repartez de l’accueil.',
+    reload: 'Recharger',
+    title: 'Quelque chose s’est mal passé'
+  },
   games: {
     claw: { name: 'La pince' },
     globe: { name: 'Terre' },
@@ -149,6 +155,11 @@ export default defineDictionary({
     readyCount: defineTranslation('{ready:plural} sur {present:number}', {
       plural: { ready: { one: '{?} prêt', other: '{?} prêts' } }
     })
+  },
+  notFound: {
+    message: 'Rien n’existe à cette adresse.',
+    title: 'Page introuvable',
+    toHome: 'Retour à l’accueil'
   },
   play: {
     connecting: 'Connexion…',

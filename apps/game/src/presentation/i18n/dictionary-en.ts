@@ -36,6 +36,12 @@ export const EN_DICTIONARY = defineDictionary({
       won: '{seat} wins · {points}'
     }
   },
+  crash: {
+    message:
+      'The page ran into a problem. Reload it, or start again from the home page.',
+    reload: 'Reload',
+    title: 'Something went wrong'
+  },
   games: {
     claw: { name: 'Claw' },
     globe: { name: 'Earth' },
@@ -151,6 +157,11 @@ export const EN_DICTIONARY = defineDictionary({
     readyCount: defineTranslation('{ready:plural} of {present:number} ready', {
       plural: { ready: { one: '{?}', other: '{?}' } }
     })
+  },
+  notFound: {
+    message: 'Nothing lives at this address.',
+    title: 'Page not found',
+    toHome: 'Back to the home page'
   },
   play: {
     connecting: 'Connecting…',

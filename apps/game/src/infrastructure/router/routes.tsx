@@ -4,6 +4,7 @@ import type { RouteObject } from 'react-router'
 import { paths } from '@/infrastructure/router/navigation'
 import { pageSkeletons } from '@/infrastructure/router/page-skeletons'
 import { RootRoute } from '@/infrastructure/router/root-route'
+import { ErrorScreen, NotFoundPage } from '@/infrastructure/router/route-error'
 
 type RoutedPath = (typeof paths)[keyof typeof paths]
 
@@ -39,11 +40,15 @@ const BlankWhileFirstPageLoads: React.FC = () => null
 export const routes: RouteObject[] = [
   {
     Component: RootRoute,
-    children: Object.values(paths).map((path) => ({
-      HydrateFallback: pageSkeletons[path],
-      lazy: pageFor[path],
-      path
-    })),
+    children: [
+      ...Object.values(paths).map((path) => ({
+        HydrateFallback: pageSkeletons[path],
+        lazy: pageFor[path],
+        path
+      })),
+      { Component: NotFoundPage, path: '*' }
+    ],
+    ErrorBoundary: ErrorScreen,
     HydrateFallback: BlankWhileFirstPageLoads
   }
 ]
