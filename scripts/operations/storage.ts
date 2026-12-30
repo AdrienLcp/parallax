@@ -55,19 +55,23 @@ if (!(alertAt > 0 && alertAt <= 100)) {
   refuse('--alert-at takes a percentage, above 0 and up to 100')
 }
 
+// Wrangler prints a banner too, and nothing but it when the login has expired.
+const readLoginToken = () =>
+  /^[\w.-]{30,}/m.exec(
+    readCommand('pnpm exec wrangler auth token', {
+      cwd: HOSTING.workerDirectory
+    }).stdout
+  )?.[0]
+
 const token =
   process.env.CLOUDFLARE_API_TOKEN ||
-  readCommand('pnpm exec wrangler auth token', {
-    cwd: HOSTING.workerDirectory
-  })
-    .stdout.split('\n')
-    .at(-1) ||
+  readLoginToken() ||
   exitWithError(SCOPE, 'no Cloudflare token: run `wrangler login` first')
 
-const askCloudflare = async <Answer>(
+const askCloudflare = async (
   path: string,
   init: RequestInit = {}
-): Promise<Answer> => {
+): Promise<unknown> => {
   const response = await fetch(`https://api.cloudflare.com/client/v4/${path}`, {
     ...init,
     headers: { authorization: `Bearer ${token}` }
@@ -84,23 +88,33 @@ const since = Temporal.Now.plainDateISO('UTC')
   .subtract({ days: WINDOW_DAYS })
   .toString()
 
+type Namespace = { id: string; script: string | null }
+
+const isNamespaceList = (body: unknown): body is { result: Namespace[] } =>
+  typeof body === 'object' &&
+  body !== null &&
+  'result' in body &&
+  Array.isArray(body.result)
+
+type Stored = {
+  dimensions: { namespaceId: string }
+  max: { storedBytes: number }
+}
+
+/** GraphQL refuses with a 200 and "data": null. */
+const isStorage = (
+  body: unknown
+): body is { data: { viewer: { accounts: { stored: Stored[] }[] } } } =>
+  typeof body === 'object' &&
+  body !== null &&
+  'data' in body &&
+  body.data !== null
+
 const [namespaces, storage] = await Promise.all([
-  askCloudflare<{ result: { id: string; script: string | null }[] }>(
+  askCloudflare(
     `accounts/${account}/workers/durable_objects/namespaces?per_page=1000`
   ),
-  askCloudflare<{
-    data: {
-      viewer: {
-        accounts: {
-          stored: {
-            dimensions: { namespaceId: string }
-            max: { storedBytes: number }
-          }[]
-        }[]
-      }
-    } | null
-    errors: { message: string }[] | null
-  }>('graphql', {
+  askCloudflare('graphql', {
     body: JSON.stringify({
       query: `query ($account: String!, $since: Date!) { viewer { accounts(filter: { accountTag: $account }) {
         stored: durableObjectsSqlStorageGroups(limit: 1000, filter: { date_geq: $since }) { dimensions { namespaceId } max { storedBytes } }
@@ -111,17 +125,21 @@ const [namespaces, storage] = await Promise.all([
   })
 ])
 
-// GraphQL refuses with a 200: a token without the right would otherwise read as an empty account.
-const stored = storage.data?.viewer.accounts[0]?.stored ?? []
+// An empty answer is a figure that could not be read, never an empty account.
+const stored = isStorage(storage)
+  ? (storage.data.viewer.accounts[0]?.stored ?? [])
+  : []
 if (stored.length === 0) {
   exitWithError(
     SCOPE,
-    `Cloudflare gave no storage figure: ${storage.errors?.map(({ message }) => message).join('; ') ?? 'empty answer'}`
+    `Cloudflare gave no storage figure: ${JSON.stringify(storage)}`
   )
 }
 
 const projectOf = new Map(
-  namespaces.result.map(({ id, script }) => [id, script])
+  isNamespaceList(namespaces)
+    ? namespaces.result.map(({ id, script }) => [id, script])
+    : []
 )
 const bytesByProject = new Map<string, number>()
 for (const { dimensions, max } of stored) {
